@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>여름 학습 플래너</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="summer-bg" aria-hidden="true">
+    <span class="deco deco-palm">🌴</span>
+    <span class="deco deco-watermelon">🍉</span>
+    <span class="deco deco-beach">🏖️</span>
+    <span class="deco deco-sun">☀️</span>
+  </div>
+
+  <div class="app-shell">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Summer Study Planner</p>
+        <h1>여름 학습 플래너</h1>
+      </div>
+      <div class="today-box">
+        <span id="todayText">오늘</span>
+        <strong id="totalStudyTime">0분 학습</strong>
+      </div>
+    </header>
+
+    <div class="app-layout">
+      <aside class="sidebar">
+        <button class="nav-btn active" data-section="dashboard">🏝️ 홈</button>
+        <button class="nav-btn" data-section="timer">⏱️ 타이머</button>
+        <button class="nav-btn" data-section="markdown">📝 마크다운 노트</button>
+        <button class="nav-btn" data-section="code">💻 코드 노트</button>
+        <button class="nav-btn" data-section="gallery">🖼️ 이미지 갤러리</button>
+      </aside>
+
+      <main class="main-content">
+        <section id="dashboard" class="section active">
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">Dashboard</p>
+              <h2>오늘의 학습 현황</h2>
+            </div>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="card stat-card">
+              <span>오늘 누적 학습</span>
+              <strong id="dashboardStudyTime">0분</strong>
+            </article>
+            <article class="card stat-card">
+              <span>완료한 포모도로</span>
+              <strong id="dashboardPomodoroCount">0회</strong>
+            </article>
+            <article class="card stat-card">
+              <span>마크다운 노트</span>
+              <strong id="dashboardNoteCount">0개</strong>
+            </article>
+            <article class="card stat-card">
+              <span>이미지 자료</span>
+              <strong id="dashboardImageCount">0개</strong>
+            </article>
+          </div>
+
+          <div class="card goal-card">
+            <label for="todayGoal">오늘의 목표</label>
+            <div class="goal-row">
+              <input id="todayGoal" type="text" placeholder="예: JavaScript 타이머 기능 완성하기" />
+              <button id="saveGoalBtn" class="primary-btn">목표 저장</button>
+            </div>
+          </div>
+
+          <div class="recent-grid">
+            <article class="card">
+              <h3>최근 마크다운 노트</h3>
+              <ul id="recentNotes" class="simple-list"></ul>
+            </article>
+            <article class="card">
+              <h3>최근 코드 노트</h3>
+              <ul id="recentCodeNotes" class="simple-list"></ul>
+            </article>
+          </div>
+        </section>
+
+        <section id="timer" class="section">
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">Timer</p>
+              <h2>타이머와 포모도로</h2>
+            </div>
+          </div>
+
+          <div class="card timer-card">
+            <div class="mode-tabs">
+              <button class="mode-btn active" data-mode="normal">일반 타이머</button>
+              <button class="mode-btn" data-mode="pomodoro">포모도로</button>
+            </div>
+
+            <div class="timer-display" id="timerDisplay">25:00</div>
+            <p id="timerStatus" class="timer-status">대기 중</p>
+
+            <div id="normalSettings" class="settings-grid">
+              <label>분 설정
+                <input id="normalMinutes" type="number" min="1" max="240" value="25" />
+              </label>
+            </div>
+
+            <div id="pomodoroSettings" class="settings-grid hidden">
+              <label>집중 시간
+                <input id="focusMinutes" type="number" min="1" max="120" value="25" />
+              </label>
+              <label>짧은 휴식
+                <input id="shortBreakMinutes" type="number" min="1" max="60" value="5" />
+              </label>
+              <label>긴 휴식
+                <input id="longBreakMinutes" type="number" min="1" max="90" value="15" />
+              </label>
+              <label>긴 휴식 주기
+                <input id="longBreakInterval" type="number" min="2" max="10" value="4" />
+              </label>
+            </div>
+
+            <div class="timer-actions">
+              <button id="startTimerBtn" class="primary-btn">시작</button>
+              <button id="pauseTimerBtn" class="secondary-btn">일시정지</button>
+              <button id="resetTimerBtn" class="danger-btn">초기화</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="markdown" class="section">
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">Markdown Notes</p>
+              <h2>학습 노트 및 메모</h2>
+            </div>
+            <button id="newNoteBtn" class="secondary-btn">새 노트</button>
+          </div>
+
+          <div class="editor-layout">
+            <aside class="card list-panel">
+              <h3>노트 목록</h3>
+              <ul id="noteList" class="select-list"></ul>
+            </aside>
+            <article class="card editor-panel">
+              <input id="noteTitle" class="title-input" type="text" placeholder="노트 제목" />
+              <textarea id="noteContent" class="large-textarea" placeholder="# 오늘 배운 내용"></textarea>
+              <div class="editor-actions">
+                <button id="saveNoteBtn" class="primary-btn">저장</button>
+                <button id="deleteNoteBtn" class="danger-btn">삭제</button>
+              </div>
+              <h3>미리보기</h3>
+              <div id="markdownPreview" class="preview-box"></div>
+            </article>
+          </div>
+        </section>
+
+        <section id="code" class="section">
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">Code Notes</p>
+              <h2>코드 전용 노트</h2>
+            </div>
+            <button id="newCodeBtn" class="secondary-btn">새 코드</button>
+          </div>
+
+          <div class="editor-layout">
+            <aside class="card list-panel">
+              <h3>코드 목록</h3>
+              <ul id="codeList" class="select-list"></ul>
+            </aside>
+            <article class="card editor-panel">
+              <input id="codeTitle" class="title-input" type="text" placeholder="코드 제목" />
+              <select id="codeLanguage" class="select-input">
+                <option value="html">HTML</option>
+                <option value="css">CSS</option>
+                <option value="javascript">JavaScript</option>
+                <option value="python">Python</option>
+                <option value="etc">기타</option>
+              </select>
+              <textarea id="codeContent" class="code-textarea" placeholder="코드를 입력하세요."></textarea>
+              <div class="editor-actions">
+                <button id="saveCodeBtn" class="primary-btn">저장</button>
+                <button id="copyCodeBtn" class="secondary-btn">복사</button>
+                <button id="deleteCodeBtn" class="danger-btn">삭제</button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="gallery" class="section">
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">Image Gallery</p>
+              <h2>이미지 첨부 갤러리</h2>
+            </div>
+          </div>
+
+          <div class="card gallery-form">
+            <input id="imageInput" type="file" accept="image/*" />
+            <input id="imageTitle" type="text" placeholder="이미지 제목" />
+            <input id="imageDescription" type="text" placeholder="설명" />
+            <button id="addImageBtn" class="primary-btn">이미지 추가</button>
+          </div>
+
+          <div id="galleryGrid" class="gallery-grid"></div>
+        </section>
+      </main>
+    </div>
+
+    <footer class="app-footer">
+      <span id="statusMessage">준비 완료</span>
+    </footer>
+  </div>
+
+  <dialog id="imageDialog" class="image-dialog">
+    <button id="closeDialogBtn" class="dialog-close">닫기</button>
+    <img id="dialogImage" alt="확대 이미지" />
+    <h3 id="dialogTitle"></h3>
+    <p id="dialogDescription"></p>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
